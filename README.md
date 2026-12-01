@@ -92,7 +92,7 @@ Android Phone (Lentera, Flutter)
 
 ### Step 1: Install the Android App (APK)
 
-1. Open the **[Releases page](https://github.com/palakobra/lentera/releases)** on your Android phone and download **`app-release.apk`** from the latest release.
+1. Open the **[Releases page](https://github.com/palakobra/lentera/releases)** on your Android phone and download **`Lentera-Android.apk`** from the latest release.
 2. Tap the downloaded `.apk` file to install it.  
    *(If Android asks for permission, allow **Install unknown apps** for your browser or file manager.)*
 
@@ -124,9 +124,9 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 
 Lentera already works with LM Studio alone, and running **Lentera Server** unlocks the full **SearXNG (self-hosted)** multi-engine search, Trafilatura page reader, and PDF/Office/audio/video extraction.
 
-#### Option A — Windows (Automated, Recommended)
+#### Option A — Windows (Zero Terminal, Recommended)
 1. Install **Python 3.10+** from [python.org](https://www.python.org/downloads/) (make sure to check **"Add python.exe to PATH"**).
-2. Download or clone this repository to your PC.
+2. Download **`Lentera-Server-Windows.zip`** from the **[Releases page](https://github.com/palakobra/lentera/releases)** and extract it into a permanent folder (e.g., `C:\Lentera-Server`).
 3. Right-click **`setup-lentera-search.bat`** → choose **Run as administrator**.
    - Installs `ddgs`, `markitdown[all]`, `opencv-python-headless`, `trafilatura`, and `faster-whisper`.
    - Registers a silent background startup script so the server runs automatically when you log in.

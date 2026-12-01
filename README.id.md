@@ -92,7 +92,7 @@ HP Android (Lentera, Flutter)
 
 ### Langkah 1: Install Aplikasi APK di Android
 
-1. Buka halaman **[Releases](https://github.com/palakobra/lentera/releases)** dari browser di HP Android Anda, lalu unduh **`app-release.apk`** dari rilis terbaru.
+1. Buka halaman **[Releases](https://github.com/palakobra/lentera/releases)** dari browser di HP Android Anda, lalu unduh **`Lentera-Android.apk`** dari rilis terbaru.
 2. Ketuk file `.apk` yang selesai diunduh untuk memasangnya.  
    *(Jika Android meminta izin keamanan, aktifkan **"Izinkan instalasi dari sumber ini / Install unknown apps"** untuk browser atau file manager Anda.)*
 
@@ -124,9 +124,9 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 
 Lentera tetap bisa jalan hanya dengan LM Studio, namun menjalankan **Lentera Server** akan mengaktifkan pencarian multi-mesin **SearXNG (self-hosted)**, pembaca artikel bersih Trafilatura, serta ekstraksi PDF/Office/audio/video.
 
-#### Opsi A — Windows (Otomatis, Paling Mudah)
+#### Opsi A — Windows (Tanpa Terminal, Paling Mudah)
 1. Pasang **Python 3.10+** dari [python.org](https://www.python.org/downloads/) (pastikan mencentang **"Add python.exe to PATH"** saat instalasi).
-2. Download atau clone repository ini ke PC Anda.
+2. Unduh **`Lentera-Server-Windows.zip`** dari halaman **[Releases](https://github.com/palakobra/lentera/releases)** lalu ekstrak ke folder tetap di PC (misalnya `C:\Lentera-Server`).
 3. Klik kanan **`setup-lentera-search.bat`** → pilih **Run as administrator**.
    - Otomatis memasang `ddgs`, `markitdown[all]`, `opencv-python-headless`, `trafilatura`, dan `faster-whisper`.
    - Mendaftarkan skrip startup senyap agar server berjalan otomatis setiap Anda login Windows.

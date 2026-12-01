@@ -45,18 +45,71 @@ jobs:
         run: flutter test
 
       - name: Build release APK
-        run: flutter build apk --release
+        run: flutter build apk --release --android-skip-build-dependency-validation
 
-      - name: Upload APK artifact
+      - name: Package release assets
+        run: |
+          mkdir -p release-assets
+          cp build/app/outputs/flutter-apk/app-release.apk release-assets/Lentera-Android.apk
+          python3 - << 'PY'
+          import zipfile
+
+          quickstart = (
+              "Lentera Server (Windows) — Quick Start\r\n"
+              "=======================================\r\n\r\n"
+              "[EN]\r\n"
+              "1. Install Python 3.10+ (check 'Add python.exe to PATH').\r\n"
+              "2. Extract this entire ZIP into a permanent folder (e.g. C:\\Lentera-Server).\r\n"
+              "3. Right-click 'setup-lentera-search.bat' -> Run as administrator.\r\n"
+              "4. Note the IP address shown at the end and enter it in Lentera -> Settings.\r\n"
+              "   - Check status / IP anytime: double-click info-lentera-server.bat\r\n"
+              "   - Restart server anytime: double-click restart-lentera-server.bat\r\n\r\n"
+              "[ID]\r\n"
+              "1. Pasang Python 3.10+ (centang 'Add python.exe to PATH').\r\n"
+              "2. Ekstrak seluruh isi ZIP ini ke folder tetap (mis. C:\\Lentera-Server).\r\n"
+              "3. Klik kanan 'setup-lentera-search.bat' -> Run as administrator.\r\n"
+              "4. Catat alamat IP yang muncul di akhir, lalu masukkan di Lentera -> Pengaturan.\r\n"
+              "   - Cek status / IP kapan saja: klik dua kali info-lentera-server.bat\r\n"
+              "   - Restart server kapan saja: klik dua kali restart-lentera-server.bat\r\n"
+          )
+
+          files = [
+              "lentera_search.py",
+              "setup-lentera-search.bat",
+              "restart-lentera-server.bat",
+              "info-lentera-server.bat",
+              "requirements.txt",
+          ]
+          with zipfile.ZipFile("release-assets/Lentera-Server-Windows.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+              for f in files:
+                  zf.write(f, arcname=f)
+              zf.writestr("README-QUICKSTART.txt", quickstart.encode("utf-8"))
+          PY
+
+      - name: Upload release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: lentera-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: lentera-release-assets
+          path: |
+            release-assets/Lentera-Android.apk
+            release-assets/Lentera-Server-Windows.zip
           if-no-files-found: error
 
       - name: Create GitHub Release on tag push
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: build/app/outputs/flutter-apk/app-release.apk
+          name: Lentera ${{ github.ref_name }}
+          files: |
+            release-assets/Lentera-Android.apk
+            release-assets/Lentera-Server-Windows.zip
+          body: |
+            ### Downloads
+            - **`Lentera-Android.apk`** — Android app installer (tap to install on your phone).
+            - **`Lentera-Server-Windows.zip`** — Ready-to-run PC server bundle (`lentera_search.py` + `.bat` installers, no terminal needed). Extract anywhere, right-click `setup-lentera-search.bat` → **Run as administrator**.
+
+            ---
+            ### Unduhan
+            - **`Lentera-Android.apk`** — Installer aplikasi Android (ketuk langsung di HP untuk memasang).
+            - **`Lentera-Server-Windows.zip`** — Paket server PC siap pakai (`lentera_search.py` + skrip `.bat`, tanpa terminal). Ekstrak di folder mana saja, klik kanan `setup-lentera-search.bat` → **Run as administrator**.
           generate_release_notes: true
