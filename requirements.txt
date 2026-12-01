@@ -1,0 +1,11 @@
+# Core dependencies for lentera_search.py
+ddgs
+markitdown[all]
+opencv-python-headless
+trafilatura
+
+# Optional: CPU audio/video transcription
+faster-whisper
+
+# Optional: headless Chromium fallback for JS-rendered pages (requires playwright chromium)
+# crawl4ai
