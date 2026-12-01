@@ -44,9 +44,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Local proprietary fonts (excluded from public repo)
-/fonts/
-
 # Local archives, backups, and scratch scripts
 *.zip
 *_backup.py

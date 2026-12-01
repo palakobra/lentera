@@ -70,14 +70,15 @@ class AppColors {
       Theme.of(context).brightness == Brightness.dark ? dark : light;
 }
 
-/// Font serif editorial open-source (Newsreader via Google Fonts).
+/// Font serif lokal (folder fonts/). Ukuran >= 20 memakai varian Display.
 TextStyle serifStyle({
   double size = 16.5,
   FontWeight weight = FontWeight.w400,
   Color? color,
   double height = 1.6,
 }) =>
-    GoogleFonts.newsreader(
+    TextStyle(
+      fontFamily: size >= 20 ? 'AnthropicSerifDisplay' : 'AnthropicSerif',
       fontSize: size,
       fontWeight: weight,
       color: color,

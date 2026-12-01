@@ -66,7 +66,7 @@ Kebanyakan klien chat lokal hanya melempar pertanyaan mentah atau satu cuplikan 
   - **PDF, Word, Excel, PowerPoint, EPUB, audio, dan video** diproses di PC melalui `lentera_search.py` (`markitdown`, transkrip suara CPU dengan `faster-whisper`, dan ekstraksi frame OpenCV), serta dukungan opsional kirim video utuh (`video_url`) dengan fallback otomatis ke frame gambar.
 
 - **UX Mobile yang Nyaman Dibaca**
-  - Tipografi serif editorial (**Newsreader** + **Inter** + **JetBrains Mono**) dengan tema Terang dan Gelap.
+  - Tipografi serif editorial (**AnthropicSerif** + **Inter** + **JetBrains Mono**) dengan tema Terang dan Gelap.
   - Seleksi teks parsial (`SelectionArea`), tombol salin satu ketuk di setiap blok kode lengkap dengan nama bahasa, serta tabel GFM yang rapi dan bisa digeser horizontal.
   - Edit & kirim ulang pesan terakhir, buat ulang jawaban, cari/kelompokkan/ubah nama/hapus riwayat chat di drawer, ringkas sesi percakapan panjang, dan pembersihan otomatis file lampiran yatim.
 
@@ -160,7 +160,7 @@ python lentera_search.py
 | Path | Isi |
 |---|---|
 | `lib/main.dart` | Entry point aplikasi dan konfigurasi tema |
-| `lib/theme.dart` | Palet warna terang/gelap dan tipografi (`Newsreader`, `Inter`, `JetBrains Mono`) |
+| `lib/theme.dart` | Palet warna terang/gelap dan tipografi (`AnthropicSerif`, `Inter`, `JetBrains Mono`) |
 | `lib/settings.dart` | `AppSettings` persisten dan penurunan URL dari satu IP (`apiBase`, `helperBase`) |
 | `lib/models.dart` | `Conversation`, `ChatMessage`, `ToolEvent`, `SourceRef`, `Attachment` |
 | `lib/storage.dart` | Penyimpanan JSON per percakapan, migrasi data lama, pembersih lampiran yatim |

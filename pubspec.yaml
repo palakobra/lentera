@@ -30,3 +30,25 @@ flutter:
   uses-material-design: true
   assets:
     - assets/logo.png
+  fonts:
+    - family: AnthropicSerif
+      fonts:
+        - asset: fonts/AnthropicSerif-Text-Regular.otf
+        - asset: fonts/AnthropicSerif-Text-RegularItalic.otf
+          style: italic
+        - asset: fonts/AnthropicSerif-Text-Medium.otf
+          weight: 500
+        - asset: fonts/AnthropicSerif-Text-Semibold.otf
+          weight: 600
+        - asset: fonts/AnthropicSerif-Text-Bold.otf
+          weight: 700
+        - asset: fonts/AnthropicSerif-Text-BoldItalic.otf
+          weight: 700
+          style: italic
+    - family: AnthropicSerifDisplay
+      fonts:
+        - asset: fonts/AnthropicSerif-Display-Regular.otf
+        - asset: fonts/AnthropicSerif-Display-Medium.otf
+          weight: 500
+        - asset: fonts/AnthropicSerif-Display-Semibold.otf
+          weight: 600

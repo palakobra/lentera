@@ -66,7 +66,7 @@ Most local chat clients simply forward a raw user prompt—or a single noisy Duc
   - **PDF, Word, Excel, PowerPoint, EPUB, audio, and video** extracted on your PC via `lentera_search.py` (`markitdown`, CPU `faster-whisper` transcription, and OpenCV frame extraction), plus optional native `video_url` upload with automatic frame fallback.
 
 - **Editorial Mobile UX**
-  - Clean serif reading typography (**Newsreader** + **Inter** + **JetBrains Mono**) in warm light and dark themes.
+  - Clean serif reading typography (**AnthropicSerif** + **Inter** + **JetBrains Mono**) in warm light and dark themes.
   - Partial text selection (`SelectionArea`), one-tap code block copy with language header, and horizontally scrollable GFM tables.
   - Edit & resend the last user message, regenerate replies, search/group/rename/delete chat history in the drawer, summarize long sessions, and automatically clean up orphan attachments.
 
@@ -160,7 +160,7 @@ python lentera_search.py
 | Path | Description |
 |---|---|
 | `lib/main.dart` | App entry point and theme wiring |
-| `lib/theme.dart` | Light/dark editorial color palettes & typography (`Newsreader`, `Inter`, `JetBrains Mono`) |
+| `lib/theme.dart` | Light/dark editorial color palettes & typography (`AnthropicSerif`, `Inter`, `JetBrains Mono`) |
 | `lib/settings.dart` | Persistent `AppSettings` and single-IP URL derivation (`apiBase`, `helperBase`) |
 | `lib/models.dart` | `Conversation`, `ChatMessage`, `ToolEvent`, `SourceRef`, `Attachment` |
 | `lib/storage.dart` | Per-conversation JSON persistence, legacy migration, orphan attachment cleanup |
